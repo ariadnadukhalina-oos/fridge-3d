@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D-демонстрация: Холодильник</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Двухкамерный холодильник</h1>
+      <p class="subtitle">Интерактивная 3D-модель, выполненная по фотографии и заданным габаритам</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Блок с 3D-моделью -->
+    <section class="viewer-card">
+      <model-viewer
+        id="fridge-viewer"
+        src="models/object.glb"
+        alt="Трехмерная модель серебристого холодильника"
+        camera-controls
+        auto-rotate
+        shadow-intensity="1"
+        touch-action="pan-y">
+      </model-viewer>
+
+      <div class="controls">
+        <button id="toggle-rotate" class="btn" type="button">
+          Пауза автовращения
+        </button>
+        <button id="reset-camera" class="btn btn-secondary" type="button">
+          Сбросить ракурс
+        </button>
+      </div>
+      <p class="hint">ЛКМ / палец — вращение, колёсико / щипок — масштабирование</p>
+    </section>
+
+    <!-- Блок с описанием и характеристиками -->
+    <aside class="info-card">
+      <h2>Описание объекта</h2>
+      <p>
+        Модель воссоздана вручную в Blockbench Web с соблюдением пропорций корпуса, 
+        двух раздельных дверец, ручек и опорных ножек.
+      </p>
+
+      <h3>Исходные габариты и цвета</h3>
+      <ul class="specs-list">
+        <li><strong>Общие габариты:</strong> 69,5 × 72 × 174 см</li>
+        <li><strong>Основной корпус:</strong> 69,5 × 67 × 170 см</li>
+        <li><strong>Верхняя дверца:</strong> 69,5 × 5 × 53 см</li>
+        <li><strong>Нижняя дверца:</strong> 69,5 × 5 × 115 см</li>
+        <li><strong>Ручки:</strong> около 25 × 3 × 4 см</li>
+        <li><strong>Высота ножек:</strong> 4 см</li>
+        <li><strong>Цвета:</strong> серебристый, мокрый асфальт</li>
+      </ul>
+
+      <!-- Раскомментируйте блок ниже, если публикация исходного фото разрешена -->
+      <!--
+      <div class="reference-box">
+        <h3>Исходное изображение</h3>
+        <img src="images/reference.jpg" alt="Исходная фотография холодильника">
+      </div>
+      -->
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
